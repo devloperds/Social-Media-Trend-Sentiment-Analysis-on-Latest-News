@@ -1,0 +1,16 @@
+Flask
+requests
+pandas
+numpy
+selenium
+webdriver-manager
+beautifulsoup4
+nltk
+matplotlib
+seaborn
+reportlab
+textblob
+plotly
+praw
+youtube-comment-downloader
+scikit-learn
