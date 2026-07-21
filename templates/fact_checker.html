@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Fact Checker - Truth & Authenticity Analysis</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .truth-meter {
+            background: conic-gradient(from 0deg, #ef4444 0%, #f97316 25%, #eab308 50%, #84cc16 75%, #22c55e 100%);
+        }
+        .pulse-animation {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-purple-900 to-blue-900 text-white min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-black/30 backdrop-blur-md">
+        <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                <i class="fas fa-shield-alt mr-2"></i>AI Fact Checker
+            </h1>
+            <div class="space-x-6">
+                <a href="{{ url_for('index') }}" class="hover:text-blue-400 transition">
+                    <i class="fas fa-arrow-left mr-1"></i>Back to Main
+                </a>
+                <a href="#how-it-works" class="hover:text-blue-400 transition">How It Works</a>
+                <a href="#analyze" class="hover:text-blue-400 transition">Analyze</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center pt-20 pb-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-grid-pattern opacity-10"></div>
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-5xl md:text-7xl font-bold mb-8 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                    AI-Powered<br>Fact Checking
+                </h1>
+                <p class="text-xl text-gray-300 mb-12 max-w-3xl mx-auto">
+                    Paste any web link, news article, or social media post URL. Our AI will analyze the content for truthfulness, 
+                    credibility, and authenticity using advanced natural language processing and fact-checking algorithms.
+                </p>
+                
+                <!-- URL Input Section -->
+                <div id="analyze" class="glass-effect rounded-3xl p-8 mb-8">
+                    <div class="mb-6">
+                        <label class="block text-lg font-semibold mb-4">
+                            <i class="fas fa-link mr-2"></i>Enter URL to Analyze
+                        </label>
+                        <div class="flex flex-col md:flex-row gap-4">
+                            <input type="url" 
+                                   id="urlInput" 
+                                   placeholder="https://example.com/article-or-post-url"
+                                   class="flex-1 px-6 py-4 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <button onclick="analyzeUrl()" 
+                                    id="analyzeBtn"
+                                    class="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl font-semibold hover:opacity-90 transition transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed">
+                                <i class="fas fa-search mr-2"></i>Analyze Content
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Example URLs -->
+                    <div class="text-sm text-gray-400">
+                        <p class="mb-2">Try with these example platforms:</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-white/10 rounded-full">News Articles</span>
+                            <span class="px-3 py-1 bg-white/10 rounded-full">Social Media Posts</span>
+                            <span class="px-3 py-1 bg-white/10 rounded-full">Blog Posts</span>
+                            <span class="px-3 py-1 bg-white/10 rounded-full">Online Claims</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-20 bg-black/30">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                How Our AI Fact Checker Works
+            </h2>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center">
+                        <i class="fas fa-download text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Content Extraction</h3>
+                    <p class="text-gray-400">Extracts and processes content from the provided URL</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
+                        <i class="fas fa-shield-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Credibility Analysis</h3>
+                    <p class="text-gray-400">Analyzes domain reputation and content quality indicators</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-pink-500 to-red-500 rounded-full flex items-center justify-center">
+                        <i class="fas fa-brain text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">AI Fact-Checking</h3>
+                    <p class="text-gray-400">Uses advanced AI to assess truthfulness and detect misinformation</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-red-500 to-orange-500 rounded-full flex items-center justify-center">
+                        <i class="fas fa-chart-line text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Comprehensive Report</h3>
+                    <p class="text-gray-400">Provides detailed analysis with truth scores and recommendations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading Animation -->
+    <div id="loadingSection" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center">
+        <div class="text-center">
+            <div class="relative w-32 h-32 mx-auto mb-6">
+                <div class="absolute inset-0 border-4 border-blue-500/30 rounded-full"></div>
+                <div class="absolute inset-0 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+                <div class="absolute inset-4 border-4 border-purple-500/30 rounded-full"></div>
+                <div class="absolute inset-4 border-4 border-purple-500 border-t-transparent rounded-full animate-spin animation-delay-150"></div>
+            </div>
+            <h3 class="text-2xl font-bold mb-2">Analyzing Content...</h3>
+            <p class="text-gray-400" id="loadingStatus">Analyzing content from URL...</p>
+        </div>
+    </div>
+
+    <!-- Results Section -->
+    <div id="resultsSection" class="hidden py-20">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16 bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">
+                Fact-Check Results
+            </h2>
+            
+            <!-- Overall Score Card -->
+            <div class="max-w-4xl mx-auto mb-12">
+                <div class="glass-effect rounded-3xl p-8 text-center">
+                    <div class="flex items-center justify-center mb-6">
+                        <div class="relative w-48 h-48">
+                            <!-- Truth Meter -->
+                            <div class="absolute inset-0 rounded-full truth-meter p-2">
+                                <div class="w-full h-full bg-gray-900 rounded-full flex items-center justify-center">
+                                    <div class="text-center">
+                                        <div id="truthScore" class="text-4xl font-bold">--</div>
+                                        <div class="text-sm text-gray-400">Truth Score</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="authenticityLevel" class="text-2xl font-bold mb-2">Loading...</div>
+                    <div id="recommendation" class="text-lg text-gray-300 mb-6">Analyzing content...</div>
+                    <div class="flex justify-center space-x-8 text-sm">
+                        <div>
+                            <div class="text-gray-400">Domain Score</div>
+                            <div id="domainScore" class="font-bold">--</div>
+                        </div>
+                        <div>
+                            <div class="text-gray-400">Content Score</div>
+                            <div id="contentScore" class="font-bold">--</div>
+                        </div>
+                        <div>
+                            <div class="text-gray-400">AI Score</div>
+                            <div id="aiScore" class="font-bold">--</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Analysis -->
+            <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                <!-- Content Analysis -->
+                <div class="glass-effect rounded-3xl p-6">
+                    <h3 class="text-2xl font-bold mb-4">
+                        <i class="fas fa-file-text mr-2 text-blue-400"></i>Content Analysis
+                    </h3>
+                    <div id="contentAnalysis">
+                        <div class="space-y-4">
+                            <div>
+                                <div class="font-semibold mb-2">Article Title:</div>
+                                <div id="articleTitle" class="text-gray-300 bg-white/10 p-3 rounded-lg">Loading...</div>
+                            </div>
+                            <div>
+                                <div class="font-semibold mb-2">Domain:</div>
+                                <div id="articleDomain" class="text-gray-300">Loading...</div>
+                            </div>
+                            <div>
+                                <div class="font-semibold mb-2">Credibility Indicators:</div>
+                                <div id="credibilityIndicators" class="space-y-2">Loading...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Analysis -->
+                <div class="glass-effect rounded-3xl p-6">
+                    <h3 class="text-2xl font-bold mb-4">
+                        <i class="fas fa-robot mr-2 text-purple-400"></i>AI Analysis
+                    </h3>
+                    <div id="aiAnalysis">
+                        <div class="space-y-4">
+                            <div>
+                                <div class="font-semibold mb-2">Assessment:</div>
+                                <div id="aiAssessment" class="text-gray-300 bg-white/10 p-3 rounded-lg">Loading...</div>
+                            </div>
+                            <div>
+                                <div class="font-semibold mb-2">Key Concerns:</div>
+                                <div id="redFlags" class="space-y-1">Loading...</div>
+                            </div>
+                            <div>
+                                <div class="font-semibold mb-2">Claims to Verify:</div>
+                                <div id="keyClaims" class="space-y-1">Loading...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="text-center mt-12">
+                <button onclick="analyzeAnother()" class="px-8 py-4 bg-gradient-to-r from-green-600 to-blue-600 rounded-xl font-semibold hover:opacity-90 transition transform hover:scale-105 mr-4">
+                    <i class="fas fa-plus mr-2"></i>Analyze Another URL
+                </button>
+                <button onclick="shareResults()" class="px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 rounded-xl font-semibold hover:opacity-90 transition transform hover:scale-105">
+                    <i class="fas fa-share mr-2"></i>Share Results
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Section -->
+    <div id="errorSection" class="hidden py-20">
+        <div class="container mx-auto px-6 text-center">
+            <div class="max-w-2xl mx-auto glass-effect rounded-3xl p-8">
+                <i class="fas fa-exclamation-triangle text-6xl text-red-400 mb-6"></i>
+                <h2 class="text-3xl font-bold mb-4">Analysis Failed</h2>
+                <div id="errorMessage" class="text-lg text-gray-300 mb-8">
+                    Unable to analyze the provided URL. Please check the URL and try again.
+                </div>
+                <button onclick="analyzeAnother()" class="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl font-semibold hover:opacity-90 transition transform hover:scale-105">
+                    <i class="fas fa-redo mr-2"></i>Try Another URL
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='fact_checker.js') }}"></script>
+</body>
+</html>
